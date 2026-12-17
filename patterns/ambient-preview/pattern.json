@@ -1,0 +1,20 @@
+{
+  "id": "ambient-preview",
+  "name": "Preview plays while nobody points",
+  "summary": "A preview steps through its items on its own while idle, so the page shows the product working. Pointing at the menu or preview takes over and stops the cycle; leaving starts it again after a pause.",
+  "dial": "motion_pictures=ambient",
+  "applies_to": ["landing page product previews", "storyboards", "step lists with a preview"],
+  "trigger": ["page idle", "pointer or focus enters the menu or preview (stop)", "pointer leaves (resume after a pause)"],
+  "states": [
+    {"id": "playing", "when": "idle", "changes": {"active item": "advances every {motion.duration.dwell}"}},
+    {"id": "held", "when": "pointer or focus inside", "changes": {"active item": "follows the person, no auto-advance"}}
+  ],
+  "timing": {"duration": "{motion.duration.dwell}", "easing": "{motion.easing.out}"},
+  "reduced_motion": "No auto-advance; the first item shows.",
+  "keyboard": "Focus holds the preview. A visible pause button stops it for good.",
+  "touch": "A tap holds; the pause button stops it.",
+  "do": ["Pair it with linked-depth when there's a menu", "Offer a pause button", "Stop when the tab is hidden"],
+  "dont": ["Auto-advance faster than 2.5 s", "Animate controls; only the pictures move"],
+  "files": {"demo": "demo.html", "css": "pattern.css", "js": "pattern.js"},
+  "dependencies": ["linked-depth"]
+}

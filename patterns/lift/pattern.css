@@ -1,0 +1,6 @@
+/* lift: add .tdk-lift to the element. */
+.tdk-lift{transition:transform var(--tdk-dur-fade,250ms) var(--tdk-ease-out,ease-out),box-shadow var(--tdk-dur-fade,250ms) var(--tdk-ease-out,ease-out);
+box-shadow:var(--tdk-shadow-rest,0 2px 6px #0005)}
+.tdk-lift:is(:hover,:focus-visible){transform:translateY(-3px);box-shadow:var(--tdk-shadow-lifted,0 10px 24px #0007)}
+.tdk-lift:active{transform:translateY(-1px);box-shadow:var(--tdk-shadow-rest,0 2px 6px #0005)}
+@media (prefers-reduced-motion:reduce){.tdk-lift,.tdk-lift:is(:hover,:focus-visible,:active){transform:none;transition:box-shadow 0s}}

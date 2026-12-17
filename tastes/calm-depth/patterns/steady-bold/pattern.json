@@ -1,0 +1,19 @@
+{
+  "id": "steady-bold",
+  "name": "Bold without the jump",
+  "summary": "Active text switches to a real bold weight while its width stays the same, because a hidden bold copy already reserves the space. No outline tricks on the letters.",
+  "dial": "rule",
+  "applies_to": ["menu items", "tabs", "nav links", "table rows that become active"],
+  "trigger": ["the item becomes active, pointed at or focused"],
+  "states": [
+    {"id": "rest", "when": "default", "changes": {"font-weight": "{typography.weight.regular}"}},
+    {"id": "active", "when": "active", "changes": {"font-weight": "{typography.weight.bold}", "width": "unchanged"}}
+  ],
+  "timing": {"duration": "0ms", "easing": "none"},
+  "reduced_motion": "Already instant.",
+  "keyboard": "Follows focus like pointing.",
+  "touch": "Follows the tapped or current item.",
+  "do": ["Put the label in data-text too", "Use a real bold weight"],
+  "dont": ["-webkit-text-stroke or text-shadow to fake bold", "Animate font-weight"],
+  "files": {"demo": "demo.html", "css": "pattern.css"}
+}

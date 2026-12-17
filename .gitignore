@@ -1,0 +1,11 @@
+# local only
+_archive/
+node_modules/
+runs/
+.tdk/
+*.log
+.DS_Store
+Thumbs.db
+# skills sometimes write private salts or caches next to their output
+.hallmark/
+.taste-skill/

@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taste gallery · Taste Design Kit</title>
+<style>
+@font-face{font-family:"Inter";src:url("../fonts/Inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter";src:url("../fonts/Inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("../fonts/JetBrainsMono.woff2") format("woff2");font-weight:100 800;font-display:swap}
+:root{--ground:#f4f5f7;--surface:#ffffff;--ink:#13161b;--ink2:#4a5260;--ink3:#5c6370;--line:#13161b14;--accent:#0062cc;--tape:#cfe3fb;
+--ease:cubic-bezier(.22,1,.36,1);--shadow:0 1px 2px rgba(19,22,27,.06),0 2px 8px rgba(19,22,27,.07);--lifted:0 10px 24px rgba(19,22,27,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 Inter,system-ui,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:40px 24px 72px}h1{font-size:40px;letter-spacing:-.03em;margin:0 0 6px;font-weight:600}
+.lead{color:var(--ink2);max-width:720px;margin:0 0 28px}.lead code{font:13px ui-monospace,Consolas,monospace;background:var(--raised);padding:1px 5px;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
+.card:is(:hover,:focus-within){transform:translateY(-3px);box-shadow:var(--lifted)}.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card img,.noshot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line)}
+.noshot{display:grid;place-items:center;font-size:72px}.body{padding:16px 18px 18px}
+.sw{display:flex;gap:6px;margin-bottom:10px}.sw i{width:22px;height:22px;border-radius:6px;border:1px solid rgba(128,128,128,.4)}
+h2{font-size:19px;margin:0;font-weight:600;letter-spacing:-.01em}.by{color:var(--ink3);font-size:13px;margin:2px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{font-size:12.5px;color:var(--ink2);background:var(--raised);border-radius:999px;padding:2px 9px}
+.types{font-size:13px;color:var(--ink3)}details{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--accent)}details code{display:block;font:12.5px/1.5 ui-monospace,Consolas,monospace;background:var(--frame);color:#e8ecf2;border-radius:8px;padding:9px 11px;white-space:pre-wrap;word-break:break-word}
+details p{margin:10px 0 4px;font-size:14px;color:var(--ink2)}button{margin-top:8px;font:inherit;font-size:14px;font-weight:600;border:0;border-radius:8px;padding:8px 12px;background:var(--win);color:var(--on-win);cursor:pointer;transition:transform .22s var(--ease)}
+button:is(:hover,:focus-visible){transform:translateY(-2px)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.add{margin-top:36px;color:var(--ink2)}
+@media (prefers-reduced-motion:reduce){.card,button{transition:none}.card:is(:hover,:focus-within),button:is(:hover,:focus-visible){transform:none}}
+</style><script>try{document.documentElement.dataset.kit=localStorage.getItem('tdk:kit')||'white'}catch(e){document.documentElement.dataset.kit='white'}</script>
+<style>
+html[data-kit=white]{--ink:#13161b;--ink2:#4a5260;--ink3:#5c6370;--line:#13161b14;--accent:#0062cc;--soft:#0062cc1f;--tape:#cfe3fb;--done:#7fb0ea;--ask:#eef5fe;--frame:#0b1220;--frame-ink:#9aa3b0;--win:#0b1220;--on-win:#ffffff;--rest:0 1px 2px rgba(19,22,27,.06),0 2px 8px rgba(19,22,27,.07);--lifted:0 12px 28px rgba(19,22,27,.18);--ground:#ffffff;--surface:#f8f9fb;--raised:#eceef2;--mark:rgba(19,22,27,.05)}
+html[data-kit=grey]{--ink:#13161b;--ink2:#4a5260;--ink3:#5c6370;--line:#13161b14;--accent:#0062cc;--soft:#0062cc1f;--tape:#cfe3fb;--done:#7fb0ea;--ask:#eef5fe;--frame:#0b1220;--frame-ink:#9aa3b0;--win:#0b1220;--on-win:#ffffff;--rest:0 1px 2px rgba(19,22,27,.06),0 2px 8px rgba(19,22,27,.07);--lifted:0 12px 28px rgba(19,22,27,.18);--ground:#f4f5f7;--surface:#ffffff;--raised:#eaedf1;--mark:rgba(19,22,27,.075)}
+html[data-kit=sand]{--ink:#13161b;--ink2:#4a5260;--ink3:#5c6370;--line:#13161b14;--accent:#0062cc;--soft:#0062cc1f;--tape:#cfe3fb;--done:#7fb0ea;--ask:#eef5fe;--frame:#0b1220;--frame-ink:#9aa3b0;--win:#0b1220;--on-win:#ffffff;--rest:0 1px 2px rgba(19,22,27,.06),0 2px 8px rgba(19,22,27,.07);--lifted:0 12px 28px rgba(19,22,27,.18);--ground:#f7f4ee;--surface:#fdfbf7;--raised:#efe9df;--ink:#1f1b16;--ink2:#5e554a;--ink3:#6f665b;--line:#1f1b1614;--ask:#f5efe2;--mark:rgba(120,90,50,.1)}
+html[data-kit=glow]{--ink:#13161b;--ink2:#4a5260;--ink3:#5c6370;--line:#13161b14;--accent:#0062cc;--soft:#0062cc1f;--tape:#cfe3fb;--done:#7fb0ea;--ask:#eef5fe;--frame:#0b1220;--frame-ink:#9aa3b0;--win:#0b1220;--on-win:#ffffff;--rest:0 1px 2px rgba(19,22,27,.06),0 2px 8px rgba(19,22,27,.07);--lifted:0 12px 28px rgba(19,22,27,.18);--ground:#f5f7fb;--surface:#ffffff;--raised:#eaeef5;--mark:rgba(0,70,150,.07)}
+html[data-kit=glow] body{background:radial-gradient(60% 50% at 8% 0,#d6e6fb 0,transparent 70%),radial-gradient(50% 50% at 100% 100%,#d8efec 0,transparent 70%),var(--ground);background-attachment:fixed}
+html[data-kit=black]{--ground:#0b0d11;--surface:#151920;--raised:#222833;--ink:#eef1f5;--ink2:#bcc4cf;--ink3:#9aa3af;--line:#ffffff1a;--accent:#5aa2ff;--soft:#5aa2ff26;
+--on-accent:#0b0d11;--tape:#1d3a5f;--done:#3f78bf;--ask:#14233a;--frame:#232a35;--frame-ink:#a7b0bc;--win:#eef1f5;--on-win:#0b0d11;
+--rest:0 1px 2px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.35);--lifted:0 12px 28px rgba(0,0,0,.55);--mark:rgba(255,255,255,.055);color-scheme:dark}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--mark);
+-webkit-mask:url(../brand/backdrop.png) 0 0/128px 128px repeat;mask:url(../brand/backdrop.png) 0 0/128px 128px repeat}
+@media print{body::before{display:none}}</style></head><body><main>
+<h1>Taste gallery</h1>
+<p class="lead">These are design tastes people found by picking "this or that". Open one and hand it to your AI. Each one is a
+taste pack, which is a folder with a skill, a DESIGN.md, design tokens, working demos of how things move, and a quick self-check.
+To find your own, run <code>node bin/tdk.mjs taste new &lt;name&gt;</code>.</p>
+<div class="grid"><article class="card" tabindex="0">
+  <div class="noshot" style="background:#f7f4ee;color:#1f1b16"><b style="font-family:&quot;Inter&quot;, system-ui, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif">Aa</b></div>
+  <div class="body">
+    <div class="sw"><i style="background:#f7f4ee" title="#f7f4ee"></i><i style="background:#fdfbf7" title="#fdfbf7"></i><i style="background:#1f1b16" title="#1f1b16"></i><i style="background:#b45309" title="#b45309"></i><i style="background:#e9c46a" title="#e9c46a"></i></div>
+    <h2>Calm structure, depth in the interaction</h2>
+    <p class="by">calm-depth · by Example · v0.1.0 · settled 2026-12-16</p>
+    <p>An example taste. A quiet layout with a soft, polished look. Dimension comes from how the parts respond to each other when you use them: point at an item in a menu and the visual it controls comes forward, its mark lifts, the rest settles back. Pictures move; controls stay calm.</p>
+    <div class="chips"><span class="chip">Expression: Calm</span><span class="chip">Depth: layers: Raised</span><span class="chip">Depth: in the interaction: Linked</span><span class="chip">Motion: interface: Fade the others</span><span class="chip">Colour family: Warm</span><span class="chip">Light or dark: Light</span></div>
+    <p class="types">Settled for: Landing and marketing page, Product and app screens, Docs and help</p>
+    <details><summary>Use this taste</summary>
+      <p>From a clone of the kit:</p><code>node bin/tdk.mjs taste use calm-depth --into &lt;your project&gt;</code>
+      <p>Or tell your AI:</p><code class="prompt">Use the design taste pack at https://github.com/Tethral-Inc/design-kit/tree/main/tastes/calm-depth: install it as a skill in this project and follow its SKILL.md for anything visual.</code>
+      <button type="button" data-copy="Use the design taste pack at https://github.com/Tethral-Inc/design-kit/tree/main/tastes/calm-depth: install it as a skill in this project and follow its SKILL.md for anything visual.">Copy the prompt</button>
+    </details>
+  </div>
+</article></div>
+<p class="add">1 taste. Want to add yours? CONTRIBUTING.md explains how.</p>
+</main>
+<script>document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy the prompt',1500)},()=>{b.textContent='Select the text above to copy'})});</script>
+<style>.tdk-by{position:fixed;right:14px;bottom:14px;z-index:1000;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 7px;border-radius:999px;
+background:color-mix(in srgb,var(--surface,#fff) 92%,transparent);border:1px solid var(--line,rgba(19,22,27,.1));box-shadow:var(--rest);color:var(--ink2,#4a5260);
+font:600 12px/1 Inter,system-ui,"Segoe UI",sans-serif;text-decoration:none;backdrop-filter:blur(8px);transition:box-shadow .25s,transform .25s}
+.tdk-by:hover{transform:translateY(-1px);box-shadow:var(--lifted)}.tdk-by:focus-visible{outline:2px solid var(--accent,#0062cc);outline-offset:3px}.tdk-by img{width:20px;height:20px;display:block}
+@media (prefers-reduced-motion:reduce){.tdk-by{transition:none}.tdk-by:hover{transform:none}}@media print{.tdk-by{position:static;margin:16px}}</style>
+<a class="tdk-by" href="https://tethral.ai" target="_blank" rel="noopener" title="Taste Design Kit by Tethral, Inc."><img src="../brand/tethral-mark.png" alt="" width="20" height="20">by Tethral, Inc.</a></body></html>

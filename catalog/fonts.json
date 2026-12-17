@@ -1,0 +1,390 @@
+{
+ "about": "Fonts that ship with the kit, so samples look the same on every computer and work offline. All are under the SIL Open Font License 1.1; each licence is in fonts/licences/. Most are trimmed to Latin characters. Fonts whose licence reserves their name are the original files, only compressed to woff2.",
+ "fonts": [
+  {
+   "id": "inter",
+   "name": "Inter",
+   "kind": "grotesk",
+   "file": "Inter.woff2",
+   "weights": [
+    100,
+    900
+   ],
+   "fallback": "system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+   "text": null,
+   "means": "The everyday interface sans",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/inter-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/inter"
+  },
+  {
+   "id": "archivo",
+   "name": "Archivo",
+   "kind": "grotesk",
+   "file": "Archivo.woff2",
+   "weights": [
+    100,
+    900
+   ],
+   "fallback": "system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+   "text": null,
+   "means": "A little wider and sturdier",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/archivo-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/archivo"
+  },
+  {
+   "id": "hanken-grotesk",
+   "name": "Hanken Grotesk",
+   "kind": "grotesk",
+   "file": "HankenGrotesk.woff2",
+   "weights": [
+    100,
+    900
+   ],
+   "fallback": "system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+   "text": null,
+   "means": "Crisp, slightly warmer",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/hankengrotesk-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/hankengrotesk"
+  },
+  {
+   "id": "outfit",
+   "name": "Outfit",
+   "kind": "geometric",
+   "file": "Outfit.woff2",
+   "weights": [
+    100,
+    900
+   ],
+   "fallback": "system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+   "text": null,
+   "means": "Round and clean",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/outfit-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/outfit"
+  },
+  {
+   "id": "jost",
+   "name": "Jost",
+   "kind": "geometric",
+   "file": "Jost.woff2",
+   "weights": [
+    100,
+    900
+   ],
+   "fallback": "system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+   "text": null,
+   "means": "Classic Bauhaus-style geometry",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/jost-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/jost"
+  },
+  {
+   "id": "urbanist",
+   "name": "Urbanist",
+   "kind": "geometric",
+   "file": "Urbanist.woff2",
+   "weights": [
+    100,
+    900
+   ],
+   "fallback": "system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+   "text": null,
+   "means": "Modern and a bit techy",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/urbanist-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/urbanist"
+  },
+  {
+   "id": "source-sans-3",
+   "name": "Source Sans 3",
+   "kind": "humanist",
+   "file": "SourceSans3.woff2",
+   "weights": [
+    200,
+    900
+   ],
+   "fallback": "system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+   "text": null,
+   "means": "Clear and friendly",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/sourcesans3-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/sourcesans3"
+  },
+  {
+   "id": "open-sans",
+   "name": "Open Sans",
+   "kind": "humanist",
+   "file": "OpenSans.woff2",
+   "weights": [
+    300,
+    800
+   ],
+   "fallback": "system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+   "text": null,
+   "means": "Open and easy-going",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/opensans-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/opensans"
+  },
+  {
+   "id": "nunito-sans",
+   "name": "Nunito Sans",
+   "kind": "humanist",
+   "file": "NunitoSans.woff2",
+   "weights": [
+    200,
+    1000
+   ],
+   "fallback": "system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+   "text": null,
+   "means": "Soft and approachable",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/nunitosans-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/nunitosans"
+  },
+  {
+   "id": "source-serif-4",
+   "name": "Source Serif 4",
+   "kind": "serif",
+   "file": "SourceSerif4.woff2",
+   "weights": [
+    200,
+    900
+   ],
+   "fallback": "Georgia, \"Times New Roman\", serif",
+   "text": null,
+   "means": "Modern book serif",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/sourceserif4-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/sourceserif4"
+  },
+  {
+   "id": "eb-garamond",
+   "name": "EB Garamond",
+   "kind": "serif",
+   "file": "EBGaramond.woff2",
+   "weights": [
+    400,
+    800
+   ],
+   "fallback": "Georgia, \"Times New Roman\", serif",
+   "text": null,
+   "means": "Old-style and literary",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/ebgaramond-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/ebgaramond"
+  },
+  {
+   "id": "lora",
+   "name": "Lora",
+   "kind": "serif",
+   "file": "Lora.woff2",
+   "weights": [
+    400,
+    700
+   ],
+   "fallback": "Georgia, \"Times New Roman\", serif",
+   "text": null,
+   "means": "Soft, calligraphic serif",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/lora-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/lora"
+  },
+  {
+   "id": "playfair-display",
+   "name": "Playfair Display",
+   "kind": "contrast",
+   "file": "PlayfairDisplay.woff2",
+   "weights": [
+    400,
+    900
+   ],
+   "fallback": "Georgia, \"Times New Roman\", serif",
+   "text": "source-serif-4",
+   "means": "Editorial headlines",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/playfairdisplay-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/playfairdisplay"
+  },
+  {
+   "id": "bodoni-moda",
+   "name": "Bodoni Moda",
+   "kind": "contrast",
+   "file": "BodoniModa.woff2",
+   "weights": [
+    400,
+    900
+   ],
+   "fallback": "Georgia, \"Times New Roman\", serif",
+   "text": "source-serif-4",
+   "means": "Fashion-magazine Bodoni",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/bodonimoda-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/bodonimoda"
+  },
+  {
+   "id": "dm-serif-display",
+   "name": "DM Serif Display",
+   "kind": "contrast",
+   "file": "DMSerifDisplay.woff2",
+   "weights": [
+    400,
+    400
+   ],
+   "fallback": "Georgia, \"Times New Roman\", serif",
+   "text": "source-sans-3",
+   "means": "Chunky, high-contrast display",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/dmserifdisplay-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/dmserifdisplay"
+  },
+  {
+   "id": "bitter",
+   "name": "Bitter",
+   "kind": "slab",
+   "file": "Bitter.woff2",
+   "weights": [
+    100,
+    900
+   ],
+   "fallback": "Georgia, \"Times New Roman\", serif",
+   "text": null,
+   "means": "Sturdy and readable",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/bitter-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/bitter"
+  },
+  {
+   "id": "aleo",
+   "name": "Aleo",
+   "kind": "slab",
+   "file": "Aleo.woff2",
+   "weights": [
+    100,
+    900
+   ],
+   "fallback": "Georgia, \"Times New Roman\", serif",
+   "text": null,
+   "means": "Slab with soft curves",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/aleo-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/aleo"
+  },
+  {
+   "id": "josefin-slab",
+   "name": "Josefin Slab",
+   "kind": "slab",
+   "file": "JosefinSlab.woff2",
+   "weights": [
+    100,
+    700
+   ],
+   "fallback": "Georgia, \"Times New Roman\", serif",
+   "text": "source-sans-3",
+   "means": "Thin, vintage geometric slab",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/josefinslab-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/josefinslab"
+  },
+  {
+   "id": "jetbrains-mono",
+   "name": "JetBrains Mono",
+   "kind": "mono",
+   "file": "JetBrainsMono.woff2",
+   "weights": [
+    100,
+    800
+   ],
+   "fallback": "ui-monospace, \"Cascadia Mono\", Consolas, Menlo, monospace",
+   "text": "inter",
+   "means": "Made for code",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/jetbrainsmono-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/jetbrainsmono"
+  },
+  {
+   "id": "fira-code",
+   "name": "Fira Code",
+   "kind": "mono",
+   "file": "FiraCode.woff2",
+   "weights": [
+    300,
+    700
+   ],
+   "fallback": "ui-monospace, \"Cascadia Mono\", Consolas, Menlo, monospace",
+   "text": "inter",
+   "means": "Friendly code font",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/firacode-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/firacode"
+  },
+  {
+   "id": "space-mono",
+   "name": "Space Mono",
+   "kind": "mono",
+   "file": "SpaceMono.woff2",
+   "weights": [
+    400,
+    700
+   ],
+   "fallback": "ui-monospace, \"Cascadia Mono\", Consolas, Menlo, monospace",
+   "text": "inter",
+   "means": "Retro, characterful mono",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/spacemono-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/spacemono",
+   "bold_file": "SpaceMono-Bold.woff2"
+  },
+  {
+   "id": "oswald",
+   "name": "Oswald",
+   "kind": "display",
+   "file": "Oswald.woff2",
+   "weights": [
+    200,
+    700
+   ],
+   "fallback": "system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+   "text": "inter",
+   "means": "Tall and condensed",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/oswald-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/oswald"
+  },
+  {
+   "id": "bebas-neue",
+   "name": "Bebas Neue",
+   "kind": "display",
+   "file": "BebasNeue.woff2",
+   "weights": [
+    400,
+    400
+   ],
+   "fallback": "system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+   "text": "inter",
+   "means": "All-caps poster headline",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/bebasneue-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/bebasneue"
+  },
+  {
+   "id": "anton",
+   "name": "Anton",
+   "kind": "display",
+   "file": "Anton.woff2",
+   "weights": [
+    400,
+    400
+   ],
+   "fallback": "system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+   "text": "inter",
+   "means": "Heavy, loud headline",
+   "license": "OFL-1.1",
+   "license_file": "fonts/licences/anton-OFL.txt",
+   "source": "https://github.com/google/fonts/tree/main/ofl/anton"
+  }
+ ]
+}

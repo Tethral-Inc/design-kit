@@ -1,0 +1,936 @@
+{
+ "about": "The taste dials. A taste profile sets each dial per design type. Round 1 of discovery shows pairs that differ in exactly one dial. 'positions' are ordered; specimens render each position with the CSS hook named in 'render'. Add a dial by adding an entry here and its rendering in lib/specimens.mjs. A position can list \"variants\": the follow-up choices inside that kind, asked on the full path.",
+ "version": 1,
+ "dials": [
+  {
+   "id": "expression",
+   "name": "Expression",
+   "ask": "How loud should it be?",
+   "positions": [
+    {
+     "id": "1",
+     "name": "Quiet",
+     "means": "Small type range, one muted accent, nothing competes"
+    },
+    {
+     "id": "2",
+     "name": "Calm",
+     "means": "A clear headline, one accent used sparingly"
+    },
+    {
+     "id": "3",
+     "name": "Confident",
+     "means": "Big headline, accent colour carries actions"
+    },
+    {
+     "id": "4",
+     "name": "Bold",
+     "means": "Very large type, strong colour blocks"
+    },
+    {
+     "id": "5",
+     "name": "Loud",
+     "means": "Poster-scale type, saturated colour everywhere"
+    }
+   ],
+   "pair": [
+    "2",
+    "4"
+   ],
+   "render": "--x-scale, --x-weight, --x-sat"
+  },
+  {
+   "id": "density",
+   "name": "Density",
+   "ask": "How much on one screen?",
+   "positions": [
+    {
+     "id": "airy",
+     "name": "Airy",
+     "means": "Generous space, few items per screen"
+    },
+    {
+     "id": "balanced",
+     "name": "Balanced",
+     "means": "Comfortable reading, moderate lists"
+    },
+    {
+     "id": "dense",
+     "name": "Dense",
+     "means": "Compact rows, many items, small gaps"
+    }
+   ],
+   "pair": [
+    "airy",
+    "dense"
+   ],
+   "render": "--d-space"
+  },
+  {
+   "id": "mode",
+   "name": "Light or dark",
+   "ask": "Light or dark?",
+   "positions": [
+    {
+     "id": "light",
+     "name": "Light",
+     "means": "Light background, dark text"
+    },
+    {
+     "id": "dark",
+     "name": "Dark",
+     "means": "Dark background, light text"
+    },
+    {
+     "id": "both",
+     "name": "Both",
+     "means": "Follows the viewer's setting",
+     "kind": false
+    }
+   ],
+   "pair": [
+    "light",
+    "dark"
+   ],
+   "render": "data-mode"
+  },
+  {
+   "id": "palette",
+   "name": "Colour family",
+   "ask": "Which colour family?",
+   "positions": [
+    {
+     "id": "neutral",
+     "name": "Neutral",
+     "means": "Greys with one accent",
+     "variants": [
+      {
+       "id": "blue",
+       "name": "Blue",
+       "means": "Blue as the accent colour"
+      },
+      {
+       "id": "graphite",
+       "name": "Graphite",
+       "means": "Graphite as the accent colour"
+      },
+      {
+       "id": "green",
+       "name": "Green",
+       "means": "Green as the accent colour"
+      }
+     ]
+    },
+    {
+     "id": "warm",
+     "name": "Warm",
+     "means": "Creams, ambers, warm darks",
+     "variants": [
+      {
+       "id": "amber",
+       "name": "Amber",
+       "means": "Amber as the accent colour"
+      },
+      {
+       "id": "terracotta",
+       "name": "Terracotta",
+       "means": "Terracotta as the accent colour"
+      },
+      {
+       "id": "rose",
+       "name": "Rose",
+       "means": "Rose as the accent colour"
+      }
+     ]
+    },
+    {
+     "id": "cool",
+     "name": "Cool",
+     "means": "Blues, slates, cool whites",
+     "variants": [
+      {
+       "id": "blue",
+       "name": "Blue",
+       "means": "Blue as the accent colour"
+      },
+      {
+       "id": "teal",
+       "name": "Teal",
+       "means": "Teal as the accent colour"
+      },
+      {
+       "id": "indigo",
+       "name": "Indigo",
+       "means": "Indigo as the accent colour"
+      }
+     ]
+    },
+    {
+     "id": "vivid",
+     "name": "Vivid",
+     "means": "Saturated, several strong colours",
+     "variants": [
+      {
+       "id": "pink",
+       "name": "Hot pink",
+       "means": "Hot pink as the accent colour"
+      },
+      {
+       "id": "electric",
+       "name": "Electric blue",
+       "means": "Electric blue as the accent colour"
+      },
+      {
+       "id": "lime",
+       "name": "Lime",
+       "means": "Lime as the accent colour"
+      }
+     ]
+    },
+    {
+     "id": "pastel",
+     "name": "Pastel",
+     "means": "Soft, light, low-contrast tints",
+     "variants": [
+      {
+       "id": "lavender",
+       "name": "Lavender",
+       "means": "Lavender as the accent colour"
+      },
+      {
+       "id": "peach",
+       "name": "Peach",
+       "means": "Peach as the accent colour"
+      },
+      {
+       "id": "mint",
+       "name": "Mint",
+       "means": "Mint as the accent colour"
+      }
+     ]
+    },
+    {
+     "id": "earth",
+     "name": "Earth",
+     "means": "Olive, clay, sand, forest",
+     "variants": [
+      {
+       "id": "clay",
+       "name": "Clay",
+       "means": "Clay as the accent colour"
+      },
+      {
+       "id": "moss",
+       "name": "Moss",
+       "means": "Moss as the accent colour"
+      },
+      {
+       "id": "ochre",
+       "name": "Ochre",
+       "means": "Ochre as the accent colour"
+      }
+     ]
+    },
+    {
+     "id": "own",
+     "name": "Your own colours",
+     "means": "The colours you brought, kept exactly",
+     "kind": false
+    }
+   ],
+   "pair": [
+    "warm",
+    "cool"
+   ],
+   "render": "data-palette"
+  },
+  {
+   "id": "neutrals",
+   "name": "What your colour sits on",
+   "ask": "Which greys go with your colour?",
+   "own_colors": true,
+   "about": "Only asked when you bring your own colours. The greys behind and around your colour change how calm or loud it feels.",
+   "pair": [
+    "plain",
+    "warm"
+   ],
+   "positions": [
+    {
+     "id": "plain",
+     "name": "Plain grey",
+     "means": "True greys and white, so your colour does all the talking"
+    },
+    {
+     "id": "warm",
+     "name": "Warm grey",
+     "means": "Creamy, slightly brown greys that soften your colour"
+    },
+    {
+     "id": "cool",
+     "name": "Cool grey",
+     "means": "Bluish greys that sharpen your colour"
+    }
+   ]
+  },
+  {
+   "id": "color_amount",
+   "name": "How much colour",
+   "ask": "How much of your colour?",
+   "own_colors": true,
+   "about": "Only asked when you bring your own colours.",
+   "pair": [
+    "touch",
+    "blocks"
+   ],
+   "positions": [
+    {
+     "id": "touch",
+     "name": "A touch",
+     "means": "Buttons and links only"
+    },
+    {
+     "id": "blocks",
+     "name": "Blocks",
+     "means": "Big blocks of your colour behind the content"
+    },
+    {
+     "id": "wash",
+     "name": "A wash",
+     "means": "Whole pages tinted with it"
+    }
+   ]
+  },
+  {
+   "id": "type",
+   "name": "Fonts",
+   "ask": "Which fonts feel right?",
+   "positions": [
+    {
+     "id": "grotesk",
+     "name": "Neutral sans",
+     "means": "Plain, modern sans serif",
+     "variants": [
+      {
+       "id": "inter",
+       "name": "Inter",
+       "means": "The everyday interface sans"
+      },
+      {
+       "id": "archivo",
+       "name": "Archivo",
+       "means": "A little wider and sturdier"
+      },
+      {
+       "id": "hanken-grotesk",
+       "name": "Hanken Grotesk",
+       "means": "Crisp, slightly warmer"
+      }
+     ]
+    },
+    {
+     "id": "geometric",
+     "name": "Geometric sans",
+     "means": "Built from circles and straight lines",
+     "variants": [
+      {
+       "id": "outfit",
+       "name": "Outfit",
+       "means": "Round and clean"
+      },
+      {
+       "id": "jost",
+       "name": "Jost",
+       "means": "Classic Bauhaus-style geometry"
+      },
+      {
+       "id": "urbanist",
+       "name": "Urbanist",
+       "means": "Modern and a bit techy"
+      }
+     ]
+    },
+    {
+     "id": "humanist",
+     "name": "Friendly sans",
+     "means": "Warmer, more like handwriting",
+     "variants": [
+      {
+       "id": "source-sans-3",
+       "name": "Source Sans 3",
+       "means": "Clear and friendly"
+      },
+      {
+       "id": "open-sans",
+       "name": "Open Sans",
+       "means": "Open and easy-going"
+      },
+      {
+       "id": "nunito-sans",
+       "name": "Nunito Sans",
+       "means": "Soft and approachable"
+      }
+     ]
+    },
+    {
+     "id": "serif",
+     "name": "Classic serif",
+     "means": "Bookish and calm",
+     "variants": [
+      {
+       "id": "source-serif-4",
+       "name": "Source Serif 4",
+       "means": "Modern book serif"
+      },
+      {
+       "id": "eb-garamond",
+       "name": "EB Garamond",
+       "means": "Old-style and literary"
+      },
+      {
+       "id": "lora",
+       "name": "Lora",
+       "means": "Soft, calligraphic serif"
+      }
+     ]
+    },
+    {
+     "id": "contrast",
+     "name": "High-contrast serif",
+     "means": "Sharp thick and thin strokes, editorial",
+     "variants": [
+      {
+       "id": "playfair-display",
+       "name": "Playfair Display",
+       "means": "Editorial headlines"
+      },
+      {
+       "id": "bodoni-moda",
+       "name": "Bodoni Moda",
+       "means": "Fashion-magazine Bodoni"
+      },
+      {
+       "id": "dm-serif-display",
+       "name": "DM Serif Display",
+       "means": "Chunky, high-contrast display"
+      }
+     ]
+    },
+    {
+     "id": "slab",
+     "name": "Slab serif",
+     "means": "Square, sturdy serifs",
+     "variants": [
+      {
+       "id": "bitter",
+       "name": "Bitter",
+       "means": "Sturdy and readable"
+      },
+      {
+       "id": "aleo",
+       "name": "Aleo",
+       "means": "Slab with soft curves"
+      },
+      {
+       "id": "josefin-slab",
+       "name": "Josefin Slab",
+       "means": "Thin, vintage geometric slab"
+      }
+     ]
+    },
+    {
+     "id": "mono",
+     "name": "Technical",
+     "means": "Monospace, engineered",
+     "variants": [
+      {
+       "id": "jetbrains-mono",
+       "name": "JetBrains Mono",
+       "means": "Made for code"
+      },
+      {
+       "id": "fira-code",
+       "name": "Fira Code",
+       "means": "Friendly code font"
+      },
+      {
+       "id": "space-mono",
+       "name": "Space Mono",
+       "means": "Retro, characterful mono"
+      }
+     ]
+    },
+    {
+     "id": "display",
+     "name": "Condensed display",
+     "means": "Tall, tight headlines",
+     "variants": [
+      {
+       "id": "oswald",
+       "name": "Oswald",
+       "means": "Tall and condensed"
+      },
+      {
+       "id": "bebas-neue",
+       "name": "Bebas Neue",
+       "means": "All-caps poster headline"
+      },
+      {
+       "id": "anton",
+       "name": "Anton",
+       "means": "Heavy, loud headline"
+      }
+     ]
+    }
+   ],
+   "pair": [
+    "grotesk",
+    "serif"
+   ],
+   "render": "data-type"
+  },
+  {
+   "id": "shape",
+   "name": "Shape",
+   "ask": "Sharp or soft corners?",
+   "positions": [
+    {
+     "id": "sharp",
+     "name": "Sharp",
+     "means": "Square corners"
+    },
+    {
+     "id": "soft",
+     "name": "Soft",
+     "means": "Gently rounded"
+    },
+    {
+     "id": "round",
+     "name": "Round",
+     "means": "Pills and large radii"
+    },
+    {
+     "id": "pill",
+     "name": "Pill",
+     "means": "Fully rounded buttons and tags"
+    }
+   ],
+   "pair": [
+    "sharp",
+    "round"
+   ],
+   "render": "--r"
+  },
+  {
+   "id": "depth_layers",
+   "name": "Depth: layers",
+   "ask": "Flat, raised, or layered in space?",
+   "positions": [
+    {
+     "id": "flat",
+     "name": "Flat",
+     "means": "No shadows; lines and colour only"
+    },
+    {
+     "id": "raised",
+     "name": "Raised",
+     "means": "Soft shadows lift panels off the page"
+    },
+    {
+     "id": "layered",
+     "name": "Layered",
+     "means": "The work sits in a framed window over a rich, blurred ground"
+    },
+    {
+     "id": "world",
+     "name": "3D",
+     "means": "The content sits in a space with real depth",
+     "variants": [
+      {
+       "id": "tilt",
+       "name": "Tilted window",
+       "means": "Windows lean back over layered hills"
+      },
+      {
+       "id": "iso",
+       "name": "Isometric",
+       "means": "Seen from above at an angle, like a diagram"
+      },
+      {
+       "id": "scene",
+       "name": "3D scene",
+       "means": "Floating in a room with a floor and depth"
+      }
+     ]
+    }
+   ],
+   "pair": [
+    "flat",
+    "layered"
+   ],
+   "render": "data-depth"
+  },
+  {
+   "id": "depth_interaction",
+   "name": "Depth: in the interaction",
+   "ask": "When you point at something, does depth respond?",
+   "positions": [
+    {
+     "id": "none",
+     "name": "None",
+     "means": "Pointing only changes colour"
+    },
+    {
+     "id": "lift",
+     "name": "Lift",
+     "means": "The thing you point at rises a little"
+    },
+    {
+     "id": "linked",
+     "name": "Linked",
+     "means": "A menu and the visual it controls move together in depth: the item rises, its visual comes forward, the rest settles back"
+    }
+   ],
+   "pair": [
+    "none",
+    "linked"
+   ],
+   "render": "data-dint"
+  },
+  {
+   "id": "motion_pictures",
+   "name": "Motion: pictures",
+   "ask": "Should the pictures move on their own?",
+   "positions": [
+    {
+     "id": "still",
+     "name": "Still",
+     "means": "Nothing moves unless you act"
+    },
+    {
+     "id": "moment",
+     "name": "One moment",
+     "means": "One designed animation, e.g. on arrival"
+    },
+    {
+     "id": "ambient",
+     "name": "Ambient",
+     "means": "Previews and visuals play or drift while idle"
+    }
+   ],
+   "pair": [
+    "still",
+    "ambient"
+   ],
+   "render": "data-mpic"
+  },
+  {
+   "id": "motion_interface",
+   "name": "Motion: interface",
+   "ask": "How should controls answer you?",
+   "positions": [
+    {
+     "id": "instant",
+     "name": "Instant",
+     "means": "Changes snap, no animation"
+    },
+    {
+     "id": "fade",
+     "name": "Fade the others",
+     "means": "What you point at stays; the rest fades back",
+     "variants": [
+      {
+       "id": "quick",
+       "name": "Quick",
+       "means": "Snappy, over in a blink"
+      },
+      {
+       "id": "slow",
+       "name": "Slow",
+       "means": "Unhurried and smooth"
+      }
+     ]
+    },
+    {
+     "id": "lift",
+     "name": "Lift",
+     "means": "Controls move up a few pixels with a shadow; never scale",
+     "variants": [
+      {
+       "id": "quick",
+       "name": "Quick",
+       "means": "Snappy, over in a blink"
+      },
+      {
+       "id": "slow",
+       "name": "Slow",
+       "means": "Unhurried and smooth"
+      }
+     ]
+    },
+    {
+     "id": "slide",
+     "name": "Slide",
+     "means": "A fill slides in behind what you point at",
+     "variants": [
+      {
+       "id": "quick",
+       "name": "Quick",
+       "means": "Snappy, over in a blink"
+      },
+      {
+       "id": "slow",
+       "name": "Slow",
+       "means": "Unhurried and smooth"
+      }
+     ]
+    },
+    {
+     "id": "playful",
+     "name": "Playful",
+     "means": "Springy, bouncy responses",
+     "variants": [
+      {
+       "id": "quick",
+       "name": "Quick",
+       "means": "Snappy, over in a blink"
+      },
+      {
+       "id": "slow",
+       "name": "Slow",
+       "means": "Unhurried and smooth"
+      }
+     ]
+    }
+   ],
+   "pair": [
+    "instant",
+    "playful"
+   ],
+   "render": "data-mui"
+  },
+  {
+   "id": "texture",
+   "name": "Texture",
+   "ask": "Clean or textured surfaces?",
+   "positions": [
+    {
+     "id": "clean",
+     "name": "Clean",
+     "means": "Flat fills"
+    },
+    {
+     "id": "grain",
+     "name": "Grain",
+     "means": "A fine film grain"
+    },
+    {
+     "id": "paper",
+     "name": "Paper",
+     "means": "Paper fibre and warm tint"
+    },
+    {
+     "id": "glass",
+     "name": "Glass",
+     "means": "Frosted, translucent panels"
+    }
+   ],
+   "pair": [
+    "clean",
+    "grain"
+   ],
+   "render": "data-tex"
+  },
+  {
+   "id": "backdrop",
+   "name": "Background",
+   "ask": "What's behind the page?",
+   "positions": [
+    {
+     "id": "plain",
+     "name": "Plain",
+     "means": "One flat colour"
+    },
+    {
+     "id": "pattern",
+     "name": "A quiet pattern",
+     "means": "A fine, muted pattern over the flat colour, the same strength everywhere",
+     "variants": [
+      {
+       "id": "dots",
+       "name": "Dots",
+       "means": "A fine dot grid"
+      },
+      {
+       "id": "grid",
+       "name": "Grid",
+       "means": "Thin graph-paper lines"
+      },
+      {
+       "id": "lines",
+       "name": "Lines",
+       "means": "Thin diagonal lines"
+      }
+     ]
+    },
+    {
+     "id": "glow",
+     "name": "Soft glow",
+     "means": "Soft, blurred colour behind the page (a mesh gradient)"
+    }
+   ],
+   "pair": [
+    "plain",
+    "glow"
+   ],
+   "render": "data-bg"
+  },
+  {
+   "id": "imagery",
+   "name": "Imagery",
+   "ask": "What kind of pictures?",
+   "positions": [
+    {
+     "id": "none",
+     "name": "None",
+     "means": "Words and layout only"
+    },
+    {
+     "id": "type",
+     "name": "Type as image",
+     "means": "Huge type does the visual work"
+    },
+    {
+     "id": "product",
+     "name": "The product working",
+     "means": "Screens or the thing itself, in use"
+    },
+    {
+     "id": "illustration",
+     "name": "Illustration",
+     "means": "Drawn shapes and figures",
+     "variants": [
+      {
+       "id": "flat",
+       "name": "Flat shapes",
+       "means": "Solid colour shapes"
+      },
+      {
+       "id": "line",
+       "name": "Line drawing",
+       "means": "Outlines only"
+      },
+      {
+       "id": "hand",
+       "name": "Hand-drawn",
+       "means": "Wobbly, sketchy lines"
+      }
+     ]
+    },
+    {
+     "id": "photo",
+     "name": "Photography",
+     "means": "Real photos (specimens show a placeholder scene)"
+    },
+    {
+     "id": "3d",
+     "name": "3D",
+     "means": "Rendered objects or scenes"
+    }
+   ],
+   "pair": [
+    "type",
+    "illustration"
+   ],
+   "render": "data-img"
+  },
+  {
+   "id": "pace",
+   "name": "Pace",
+   "ask": "For video and motion: calm or punchy?",
+   "positions": [
+    {
+     "id": "calm",
+     "name": "Calm",
+     "means": "Long holds, slow eases"
+    },
+    {
+     "id": "steady",
+     "name": "Steady",
+     "means": "A cut or move every second or two"
+    },
+    {
+     "id": "punchy",
+     "name": "Punchy",
+     "means": "Fast cuts, snaps and slams"
+    }
+   ],
+   "pair": [
+    "calm",
+    "punchy"
+   ],
+   "render": "--pace"
+  },
+  {
+   "id": "direction_source",
+   "name": "Direction source",
+   "ask": "Should the look come from the subject, or from a house style?",
+   "positions": [
+    {
+     "id": "derived",
+     "name": "Derived",
+     "means": "Taken from the subject (film editing for a video tool, paper for a notes app)"
+    },
+    {
+     "id": "house",
+     "name": "House style",
+     "means": "The same signature look on everything"
+    }
+   ],
+   "pair": null,
+   "render": null
+  },
+  {
+   "id": "surface_fit",
+   "name": "Surface fit",
+   "ask": "Same look everywhere, or fitted to each kind of screen?",
+   "positions": [
+    {
+     "id": "same",
+     "name": "Same everywhere",
+     "means": "One treatment for every surface"
+    },
+    {
+     "id": "fitted",
+     "name": "Fitted",
+     "means": "Richest on previews and first screens; tools stay quiet; docs plain"
+    }
+   ],
+   "pair": null,
+   "render": null
+  },
+  {
+   "id": "enforcement",
+   "name": "Enforcement",
+   "ask": "How strictly should an AI hold to this?",
+   "positions": [
+    {
+     "id": "advice",
+     "name": "Advice",
+     "means": "Guidance only"
+    },
+    {
+     "id": "self-check",
+     "name": "Self-check",
+     "means": "The AI runs the pack's check before showing work"
+    },
+    {
+     "id": "gate",
+     "name": "Gate",
+     "means": "Work that fails the check isn't shown"
+    }
+   ],
+   "pair": null,
+   "render": null
+  }
+ ]
+}

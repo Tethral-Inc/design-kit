@@ -1,0 +1,13 @@
+/* linked-depth: container .tdk-linked with [data-active="<key>"]; menu items, visuals and marks carry data-link="<key>". */
+.tdk-linked{--dur:var(--tdk-dur-move,420ms);--ease:var(--tdk-ease-out,ease-out)}
+.tdk-linked .tdk-l-item{transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+.tdk-linked .tdk-l-stage{perspective:1200px;position:relative}
+.tdk-linked .tdk-l-visual{position:absolute;inset:0;transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease);transform:translateZ(-80px);opacity:.35}
+.tdk-linked .tdk-l-mark{transition:transform var(--dur) var(--ease)}
+.tdk-linked[data-active] .tdk-l-item{opacity:.5}
+.tdk-linked .tdk-l-item.is-active{opacity:1;transform:translateY(-3px)}
+.tdk-linked .tdk-l-visual.is-active{transform:translateZ(0);opacity:1;z-index:2}
+.tdk-linked .tdk-l-mark.is-active{transform:translateY(-6px)}
+@media (prefers-reduced-motion:reduce){
+ .tdk-linked .tdk-l-item,.tdk-linked .tdk-l-visual,.tdk-linked .tdk-l-mark{transition:none}
+ .tdk-linked .tdk-l-visual{transform:none;opacity:0}.tdk-linked .tdk-l-visual.is-active{opacity:1}}

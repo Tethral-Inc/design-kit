@@ -1,0 +1,5 @@
+/* steady-bold: <span class="tdk-bold-steady" data-text="Label">Label</span>. Bold when an ancestor is .is-active,
+   [aria-current="page"|"true"], :hover or :focus-visible. */
+.tdk-bold-steady{display:inline-flex;flex-direction:column}
+.tdk-bold-steady::after{content:attr(data-text);font-weight:700;height:0;visibility:hidden;overflow:hidden;user-select:none;pointer-events:none}
+:is(.is-active,[aria-current="page"],[aria-current="true"],:hover,:focus-visible)>.tdk-bold-steady{font-weight:700}

@@ -1,0 +1,6 @@
+/* fade-others: add .tdk-fade-group to the parent of the items, .tdk-fade-item to each item. */
+.tdk-fade-group .tdk-fade-item{transition:opacity var(--tdk-dur-fade,250ms) var(--tdk-ease-out,ease-out)}
+.tdk-fade-group:is(:hover,:focus-within) .tdk-fade-item{opacity:.38}
+.tdk-fade-group .tdk-fade-item:is(:hover,:focus-within){opacity:1}
+@media (hover:none){.tdk-fade-group:is(:hover) .tdk-fade-item{opacity:1}}
+@media (prefers-reduced-motion:reduce){.tdk-fade-group .tdk-fade-item{transition:none}}

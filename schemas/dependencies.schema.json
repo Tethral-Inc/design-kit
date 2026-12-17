@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tdk/dependencies@1",
+  "title": "Taste pack dependencies",
+  "type": "object",
+  "required": [
+    "needs"
+  ],
+  "properties": {
+    "needs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "for",
+          "required",
+          "without"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "library",
+              "font",
+              "tool",
+              "skill"
+            ]
+          },
+          "for": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "get": {
+            "type": "object",
+            "properties": {
+              "npm": {
+                "type": "string"
+              },
+              "cdn": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "system": {
+                "type": "string"
+              },
+              "included": {
+                "type": "string",
+                "description": "A file shipped inside the pack, relative to the pack folder"
+              }
+            }
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "without": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

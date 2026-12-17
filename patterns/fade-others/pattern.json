@@ -1,0 +1,20 @@
+{
+  "id": "fade-others",
+  "name": "The others fade back",
+  "summary": "In a list, table or menu, the item you point at stays as it is and every other item fades back, so your eye stays on one row.",
+  "dial": "motion_interface=fade",
+  "applies_to": ["table rows", "list rows", "menu items", "card grids"],
+  "trigger": ["pointer enters an item", "keyboard focus lands inside an item"],
+  "states": [
+    {"id": "rest", "when": "nothing pointed at or focused", "changes": {"opacity": "1 for every item"}},
+    {"id": "active", "when": "this item is pointed at or holds focus", "changes": {"opacity": "1"}},
+    {"id": "others", "when": "another item in the same group is active", "changes": {"opacity": "0.38"}}
+  ],
+  "timing": {"duration": "{motion.duration.fade}", "easing": "{motion.easing.out}"},
+  "reduced_motion": "Same states, no transition (instant).",
+  "keyboard": "Focus inside an item counts as pointing at it (:focus-within).",
+  "touch": "No hover on touch: nothing fades. A tapped item may stay active until the next tap.",
+  "do": ["Fade with opacity only", "Keep the active item exactly as it was", "Scope it to one group (one table, one list)"],
+  "dont": ["Scale or move the active item", "Fade below 0.3 (text must stay readable)", "Use transition: all"],
+  "files": {"demo": "demo.html", "css": "pattern.css"}
+}

@@ -1,0 +1,29 @@
+{
+ "$schema": "tdk/dependencies@1",
+ "needs": [
+  {
+   "id": "font-inter",
+   "kind": "font",
+   "for": "Headings (Inter)",
+   "license": "OFL-1.1",
+   "get": {
+    "included": "fonts/Inter.woff2",
+    "url": "https://github.com/google/fonts/tree/main/ofl/inter"
+   },
+   "required": false,
+   "without": "It's in the pack already (fonts/, with tokens.css loading it). Without it, the rest of the stack is used: system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif."
+  },
+  {
+   "id": "font-jetbrains-mono",
+   "kind": "font",
+   "for": "Data: times, sizes, counts (JetBrains Mono)",
+   "license": "OFL-1.1",
+   "get": {
+    "included": "fonts/JetBrainsMono.woff2",
+    "url": "https://github.com/google/fonts/tree/main/ofl/jetbrainsmono"
+   },
+   "required": false,
+   "without": "It's in the pack already (fonts/, with tokens.css loading it). Without it, the rest of the stack is used: ui-monospace, \"Cascadia Mono\", Consolas, Menlo, monospace."
+  }
+ ]
+}

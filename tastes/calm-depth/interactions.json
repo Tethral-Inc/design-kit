@@ -1,0 +1,356 @@
+{
+ "$schema": "tdk/pattern@1",
+ "patterns": [
+  {
+   "id": "linked-depth",
+   "name": "Menu and visual linked in depth",
+   "summary": "A menu and the visual it controls act as one object. Point at a menu item and it rises, its visual comes forward from behind and its mark lifts; the other items and visuals settle back. Point at a visual and its menu item answers the same way.",
+   "dial": "depth_interaction=linked",
+   "applies_to": [
+    "a step list and its preview",
+    "a scene list and its frames",
+    "a menu and the pictures it controls",
+    "tabs and their panels"
+   ],
+   "trigger": [
+    "pointer enters a menu item",
+    "pointer enters a visual",
+    "keyboard focus on a menu item"
+   ],
+   "states": [
+    {
+     "id": "rest",
+     "when": "nothing pointed at",
+     "changes": {
+      "visuals": "stacked, the current one in front",
+      "menu": "even"
+     }
+    },
+    {
+     "id": "linked-active",
+     "when": "item or its visual pointed at / focused",
+     "changes": {
+      "item": "rises 3px, real bold weight, full opacity",
+      "visual": "translateZ forward, full opacity, in front",
+      "mark": "lifts 6px off its track"
+     }
+    },
+    {
+     "id": "linked-others",
+     "when": "another pair is active",
+     "changes": {
+      "items": "opacity 0.5",
+      "visuals": "translateZ back, opacity 0.35"
+     }
+    }
+   ],
+   "timing": {
+    "duration": "{motion.duration.move}",
+    "easing": "{motion.easing.out}"
+   },
+   "reduced_motion": "No depth movement: the active visual is shown in front and the others hidden, with an instant switch.",
+   "keyboard": "Menu items are buttons; arrow keys or Tab move between them and focus activates the pair. The visual has an accessible name that matches its item.",
+   "touch": "Tap an item to activate its pair; tap again to open it.",
+   "do": [
+    "Link both ways (item to visual and visual to item)",
+    "Move pictures in depth; move text only up or down",
+    "Keep one pair active at a time"
+   ],
+   "dont": [
+    "Scale text",
+    "Animate the menu while the person reads it",
+    "Link a menu to a visual that isn't its own"
+   ],
+   "files": {
+    "demo": "demo.html",
+    "css": "pattern.css",
+    "js": "pattern.js"
+   },
+   "dependencies": [
+    "steady-bold"
+   ]
+  },
+  {
+   "id": "idle-tilt",
+   "name": "Tilts while idle, faces you in use",
+   "summary": "A framed window floats at a slight angle over its ground while nobody uses it. When the pointer or focus reaches it, it turns to face you and lies flat so its text is sharp; when you leave, it floats again.",
+   "dial": "depth_layers=layered",
+   "applies_to": [
+    "a product window on a landing page",
+    "a preview frame on an approval page"
+   ],
+   "trigger": [
+    "pointer enters the window",
+    "keyboard focus inside the window",
+    "pointer leaves (back to idle)"
+   ],
+   "states": [
+    {
+     "id": "idle",
+     "when": "not in use",
+     "changes": {
+      "transform": "rotateX(6deg) rotateY(-8deg), a slow 2 to 3 degree drift"
+     }
+    },
+    {
+     "id": "facing",
+     "when": "pointer or focus inside",
+     "changes": {
+      "transform": "none (flat, facing the viewer)",
+      "drift": "stopped"
+     }
+    }
+   ],
+   "timing": {
+    "duration": "{motion.duration.move}",
+    "easing": "{motion.easing.out}"
+   },
+   "reduced_motion": "Always flat, no drift.",
+   "keyboard": "Focus inside counts as in use.",
+   "touch": "Flat on the first touch; idle again after 4 s without touch.",
+   "do": [
+    "Tilt only while idle",
+    "Go fully flat in use",
+    "Keep the tilt small (under 10 degrees)"
+   ],
+   "dont": [
+    "Tilt anything with text people are reading",
+    "Follow the pointer with the tilt while it's inside"
+   ],
+   "files": {
+    "demo": "demo.html",
+    "css": "pattern.css",
+    "js": "pattern.js"
+   }
+  },
+  {
+   "id": "ambient-preview",
+   "name": "Preview plays while nobody points",
+   "summary": "A preview steps through its items on its own while idle, so the page shows the product working. Pointing at the menu or preview takes over and stops the cycle; leaving starts it again after a pause.",
+   "dial": "motion_pictures=ambient",
+   "applies_to": [
+    "landing page product previews",
+    "storyboards",
+    "step lists with a preview"
+   ],
+   "trigger": [
+    "page idle",
+    "pointer or focus enters the menu or preview (stop)",
+    "pointer leaves (resume after a pause)"
+   ],
+   "states": [
+    {
+     "id": "playing",
+     "when": "idle",
+     "changes": {
+      "active item": "advances every {motion.duration.dwell}"
+     }
+    },
+    {
+     "id": "held",
+     "when": "pointer or focus inside",
+     "changes": {
+      "active item": "follows the person, no auto-advance"
+     }
+    }
+   ],
+   "timing": {
+    "duration": "{motion.duration.dwell}",
+    "easing": "{motion.easing.out}"
+   },
+   "reduced_motion": "No auto-advance; the first item shows.",
+   "keyboard": "Focus holds the preview. A visible pause button stops it for good.",
+   "touch": "A tap holds; the pause button stops it.",
+   "do": [
+    "Pair it with linked-depth when there's a menu",
+    "Offer a pause button",
+    "Stop when the tab is hidden"
+   ],
+   "dont": [
+    "Auto-advance faster than 2.5 s",
+    "Animate controls; only the pictures move"
+   ],
+   "files": {
+    "demo": "demo.html",
+    "css": "pattern.css",
+    "js": "pattern.js"
+   },
+   "dependencies": [
+    "linked-depth"
+   ]
+  },
+  {
+   "id": "lift",
+   "name": "Lift that only moves",
+   "summary": "A control or card rises a few pixels and its shadow grows when you point at it. It moves; it never scales, so text stays sharp.",
+   "dial": "motion_interface=lift",
+   "applies_to": [
+    "buttons",
+    "cards",
+    "tiles"
+   ],
+   "trigger": [
+    "pointer enters",
+    "keyboard focus"
+   ],
+   "states": [
+    {
+     "id": "rest",
+     "when": "default",
+     "changes": {
+      "translateY": "0",
+      "shadow": "{shadow.rest}"
+     }
+    },
+    {
+     "id": "lifted",
+     "when": "pointed at or focused",
+     "changes": {
+      "translateY": "-3px (2 to 4 px)",
+      "shadow": "{shadow.lifted}"
+     }
+    },
+    {
+     "id": "pressed",
+     "when": "pressed",
+     "changes": {
+      "translateY": "-1px",
+      "shadow": "{shadow.rest}"
+     }
+    }
+   ],
+   "timing": {
+    "duration": "{motion.duration.fade}",
+    "easing": "{motion.easing.out}"
+   },
+   "reduced_motion": "No movement; the shadow change alone shows the state.",
+   "keyboard": "Focus lifts the same way as pointing (:focus-visible).",
+   "touch": "Pressed state only.",
+   "do": [
+    "Move 2 to 4 px",
+    "Grow the shadow with the lift",
+    "Animate transform and box-shadow only"
+   ],
+   "dont": [
+    "scale()",
+    "Lift more than 4 px",
+    "Move the text inside separately"
+   ],
+   "files": {
+    "demo": "demo.html",
+    "css": "pattern.css"
+   }
+  },
+  {
+   "id": "fade-others",
+   "name": "The others fade back",
+   "summary": "In a list, table or menu, the item you point at stays as it is and every other item fades back, so your eye stays on one row.",
+   "dial": "motion_interface=fade",
+   "applies_to": [
+    "table rows",
+    "list rows",
+    "menu items",
+    "card grids"
+   ],
+   "trigger": [
+    "pointer enters an item",
+    "keyboard focus lands inside an item"
+   ],
+   "states": [
+    {
+     "id": "rest",
+     "when": "nothing pointed at or focused",
+     "changes": {
+      "opacity": "1 for every item"
+     }
+    },
+    {
+     "id": "active",
+     "when": "this item is pointed at or holds focus",
+     "changes": {
+      "opacity": "1"
+     }
+    },
+    {
+     "id": "others",
+     "when": "another item in the same group is active",
+     "changes": {
+      "opacity": "0.38"
+     }
+    }
+   ],
+   "timing": {
+    "duration": "{motion.duration.fade}",
+    "easing": "{motion.easing.out}"
+   },
+   "reduced_motion": "Same states, no transition (instant).",
+   "keyboard": "Focus inside an item counts as pointing at it (:focus-within).",
+   "touch": "No hover on touch: nothing fades. A tapped item may stay active until the next tap.",
+   "do": [
+    "Fade with opacity only",
+    "Keep the active item exactly as it was",
+    "Scope it to one group (one table, one list)"
+   ],
+   "dont": [
+    "Scale or move the active item",
+    "Fade below 0.3 (text must stay readable)",
+    "Use transition: all"
+   ],
+   "files": {
+    "demo": "demo.html",
+    "css": "pattern.css"
+   }
+  },
+  {
+   "id": "steady-bold",
+   "name": "Bold without the jump",
+   "summary": "Active text switches to a real bold weight while its width stays the same, because a hidden bold copy already reserves the space. No outline tricks on the letters.",
+   "dial": "rule",
+   "applies_to": [
+    "menu items",
+    "tabs",
+    "nav links",
+    "table rows that become active"
+   ],
+   "trigger": [
+    "the item becomes active, pointed at or focused"
+   ],
+   "states": [
+    {
+     "id": "rest",
+     "when": "default",
+     "changes": {
+      "font-weight": "{typography.weight.regular}"
+     }
+    },
+    {
+     "id": "active",
+     "when": "active",
+     "changes": {
+      "font-weight": "{typography.weight.bold}",
+      "width": "unchanged"
+     }
+    }
+   ],
+   "timing": {
+    "duration": "0ms",
+    "easing": "none"
+   },
+   "reduced_motion": "Already instant.",
+   "keyboard": "Follows focus like pointing.",
+   "touch": "Follows the tapped or current item.",
+   "do": [
+    "Put the label in data-text too",
+    "Use a real bold weight"
+   ],
+   "dont": [
+    "-webkit-text-stroke or text-shadow to fake bold",
+    "Animate font-weight"
+   ],
+   "files": {
+    "demo": "demo.html",
+    "css": "pattern.css"
+   }
+  }
+ ]
+}

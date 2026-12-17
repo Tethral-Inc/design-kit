@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tdk/taste@1",
+  "title": "Taste profile",
+  "type": "object",
+  "required": [
+    "schema",
+    "name",
+    "title",
+    "author",
+    "version",
+    "summary",
+    "defaults",
+    "types",
+    "unsettled",
+    "rules",
+    "patterns",
+    "floor",
+    "precedence"
+  ],
+  "properties": {
+    "schema": {
+      "const": "tdk/taste@1"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "author": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "link": {
+          "type": "string"
+        }
+      }
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "settled": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date of the last applied round; null until the first one"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "for": {
+      "type": "string"
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "types": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "unsettled": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "floor": {
+      "const": "tdk/floor@1"
+    },
+    "precedence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "round",
+          "file"
+        ],
+        "properties": {
+          "round": {
+            "type": "integer"
+          },
+          "file": {
+            "type": "string"
+          },
+          "said": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "variants": {
+      "type": "object",
+      "description": "Follow-up picks inside a setting's kind, e.g. which font for a sans: {\"type\": \"archivo\"}",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "colors": {
+      "type": "array",
+      "description": "Your own colours, if you brought them: the main one first. They're kept exactly. defaults.palette is then \"own\".",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "tdk/taste@1",
+  "name": "calm-depth",
+  "title": "Calm structure, depth in the interaction",
+  "author": {
+    "name": "Example"
+  },
+  "version": "0.1.0",
+  "settled": "2026-12-16",
+  "summary": "An example taste. A quiet layout with a soft, polished look. Dimension comes from how the parts respond to each other when you use them: point at an item in a menu and the visual it controls comes forward, its mark lifts, the rest settles back. Pictures move; controls stay calm.",
+  "for": "An example to try the kit with: tool screens, a landing page and help pages.",
+  "defaults": {
+    "expression": "2",
+    "density": "balanced",
+    "mode": "light",
+    "palette": "warm",
+    "type": "grotesk",
+    "shape": "soft",
+    "depth_layers": "raised",
+    "depth_interaction": "linked",
+    "motion_pictures": "ambient",
+    "motion_interface": "fade",
+    "texture": "clean",
+    "imagery": "product",
+    "direction_source": "derived",
+    "surface_fit": "fitted",
+    "enforcement": "self-check"
+  },
+  "types": {
+    "landing": {
+      "expression": "3",
+      "depth_layers": "world",
+      "depth_interaction": "linked",
+      "motion_pictures": "ambient",
+      "motion_interface": "lift",
+      "imagery": "product",
+      "notes": "Expression 2 to 3. The product sits in a framed window over a rich, layered ground. The window tilts while idle and faces you flat in use. Its step menu is linked to the picture in depth, and the preview steps through on its own while nobody points. Buttons lift without scaling."
+    },
+    "app": {
+      "expression": "2",
+      "depth_layers": "raised",
+      "depth_interaction": "none",
+      "motion_pictures": "ambient",
+      "motion_interface": "fade",
+      "notes": "A quiet tool: soft raised panels and shadows only, no tilt. A plain table whose other rows fade back when you point at one. Live work is shown live (a queue filling, progress counting); that is its only ambient motion."
+    },
+    "docs": {
+      "expression": "1",
+      "depth_layers": "flat",
+      "depth_interaction": "none",
+      "motion_pictures": "still",
+      "motion_interface": "instant",
+      "notes": "Plain and readable, options in small cards."
+    }
+  },
+  "unsettled": [
+    "every design type other than landing, app and docs"
+  ],
+  "rules": [
+    "No text scaling in hover or motion. Move text, don't scale it: browsers draw scaled text soft while it moves.",
+    "3D only while idle. Anything that tilts must face you and lie flat when the pointer or focus reaches it.",
+    "Bold is real weight, with the width held steady (a hidden bold copy), never an outline on the letters.",
+    "Every menu that controls a picture is linked to it, in depth, both ways.",
+    "Calm controls, moving pictures. Ambient motion belongs to previews and visuals, never to buttons or rows.",
+    "Monospace for times, sizes and counts only (data), never for prose."
+  ],
+  "patterns": [
+    "linked-depth",
+    "idle-tilt",
+    "ambient-preview",
+    "lift",
+    "fade-others",
+    "steady-bold"
+  ],
+  "floor": "tdk/floor@1",
+  "precedence": [
+    "floor",
+    "project-brand",
+    "taste",
+    "tool-defaults"
+  ],
+  "rounds": []
+}

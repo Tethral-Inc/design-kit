@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pattern: preview plays while nobody points</title><link rel="stylesheet" href="../_demo-base.css">
+<link rel="stylesheet" href="../linked-depth/pattern.css"><link rel="stylesheet" href="pattern.css">
+<style>.tdk-linked{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center}.menu{display:flex;flex-direction:column;gap:6px}
+.tdk-l-item{font:inherit;color:var(--t1);text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.tdk-l-stage{height:220px}.tdk-l-visual{border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;font-size:26px;font-weight:650;color:#f3efe8}
+.tdk-ambient-pause{margin-top:14px;background:none;color:var(--t2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+@media (max-width:640px){.tdk-linked{grid-template-columns:1fr}}</style></head><body><div class="wrap">
+<h1>Preview plays while nobody points</h1><p class="how">Leave it alone: it steps through on its own. Point at it and it waits for you.</p>
+<div class="tdk-linked" id="demo"><div class="menu">
+<button class="tdk-l-item" data-link="a">1. Drop a recording</button><button class="tdk-l-item" data-link="b">2. Trim the pauses</button><button class="tdk-l-item" data-link="c">3. Export clips</button></div>
+<div class="tdk-l-stage"><div class="tdk-l-visual" data-link="a" style="background:#3b2f22">Drop</div><div class="tdk-l-visual" data-link="b" style="background:#22303b">Trim</div><div class="tdk-l-visual" data-link="c" style="background:#2c3b22">Export</div></div></div>
+<button class="tdk-ambient-pause" id="pause" aria-pressed="false">Pause preview</button></div>
+<script type="module">import { linkDepth } from '../linked-depth/pattern.js'; import { ambient } from './pattern.js';
+const root = document.getElementById('demo'); ambient(root, linkDepth(root, { initial: 'a' }), ['a', 'b', 'c'], { pauseButton: document.getElementById('pause') });</script></body></html>

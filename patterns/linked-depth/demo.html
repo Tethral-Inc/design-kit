@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pattern: menu and visual linked in depth</title><link rel="stylesheet" href="../_demo-base.css"><link rel="stylesheet" href="pattern.css">
+<link rel="stylesheet" href="../steady-bold/pattern.css">
+<style>.tdk-linked{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center}
+.menu{display:flex;flex-direction:column;gap:6px}.tdk-l-item{font:inherit;color:var(--t1);text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.tdk-l-item small{display:block;color:var(--t3);font-weight:400}
+.tdk-l-stage{height:260px}.tdk-l-visual{border-radius:14px;border:1px solid var(--line);box-shadow:0 20px 50px #0009;display:grid;place-items:center;font-size:28px;font-weight:650;color:#f3efe8}
+.track{grid-column:1/-1;display:flex;gap:8px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.tdk-l-mark{flex:1;height:22px;border-radius:5px;background:#3a332b}.tdk-l-mark.is-active{background:var(--accent)}
+@media (max-width:640px){.tdk-linked{grid-template-columns:1fr}.tdk-l-stage{height:200px}}</style></head><body><div class="wrap">
+<h1>Menu and visual linked in depth</h1><p class="how">Point at a step or its picture (or Tab, then the arrow keys). The step rises, its picture comes forward, its cut lifts off the reel; the rest settle back.</p>
+<div class="tdk-linked" id="demo">
+ <div class="menu" role="list">
+  <button class="tdk-l-item" data-link="a"><span class="tdk-bold-steady" data-text="1. Drop a recording">1. Drop a recording</span><small>Acme finds the steps</small></button>
+  <button class="tdk-l-item" data-link="b"><span class="tdk-bold-steady" data-text="2. Trim the pauses">2. Trim the pauses</span><small>Silences cut</small></button>
+  <button class="tdk-l-item" data-link="c"><span class="tdk-bold-steady" data-text="3. Export clips">3. Export clips</span><small>9:16, 1:1, 16:9</small></button>
+ </div>
+ <div class="tdk-l-stage" aria-live="polite">
+  <div class="tdk-l-visual" data-link="a" aria-label="Drop a recording" style="background:linear-gradient(135deg,#3b2f22,#1d1a17)">Drop</div>
+  <div class="tdk-l-visual" data-link="b" aria-label="Trim the pauses" style="background:linear-gradient(135deg,#22303b,#1d1a17)">Trim</div>
+  <div class="tdk-l-visual" data-link="c" aria-label="Export clips" style="background:linear-gradient(135deg,#2c3b22,#1d1a17)">Export</div>
+ </div>
+ <div class="track" aria-hidden="true"><i class="tdk-l-mark" data-link="a"></i><i class="tdk-l-mark" data-link="b"></i><i class="tdk-l-mark" data-link="c"></i></div>
+</div></div>
+<script type="module">import { linkDepth } from './pattern.js'; linkDepth(document.getElementById('demo'), { initial: 'a' });</script>
+</body></html>

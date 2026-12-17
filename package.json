@@ -1,0 +1,56 @@
+{
+  "name": "taste-design-kit",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Find your design taste by choosing this or that, across every kind of design, and hand it to your AI as a taste pack.",
+  "author": "Tethral, Inc. (https://tethral.ai)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tethral-Inc/design-kit.git"
+  },
+  "homepage": "https://github.com/Tethral-Inc/design-kit#readme",
+  "bugs": {
+    "url": "https://github.com/Tethral-Inc/design-kit/issues"
+  },
+  "type": "module",
+  "bin": {
+    "tdk": "bin/tdk.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "spec",
+    "schemas",
+    "catalog",
+    "patterns",
+    "skills",
+    "tastes",
+    "gallery",
+    "README.md",
+    "LICENSE",
+    "LICENSE-content.md",
+    "fonts",
+    "brand",
+    "TRADEMARKS.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node bin/tdk.mjs start",
+    "test": "node --test",
+    "check": "node bin/tdk.mjs check-all",
+    "prepublish-scan": "node bin/tdk.mjs scan"
+  },
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "taste",
+    "design-tokens",
+    "agent-skills",
+    "DESIGN.md",
+    "claude",
+    "codex",
+    "cursor"
+  ]
+}

@@ -1,0 +1,5 @@
+/* springy: add .tdk-spring. */
+.tdk-spring{transition:transform var(--tdk-dur-spring,380ms) var(--tdk-ease-spring,cubic-bezier(.34,1.56,.64,1))}
+.tdk-spring:is(:hover,:focus-visible){transform:translateY(-4px) rotate(-1deg)}
+.tdk-spring:active{transform:translateY(1px);transition-duration:90ms}
+@media (prefers-reduced-motion:reduce){.tdk-spring,.tdk-spring:is(:hover,:focus-visible,:active){transform:none;transition:none}}

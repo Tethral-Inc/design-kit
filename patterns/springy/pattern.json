@@ -1,0 +1,20 @@
+{
+  "id": "springy",
+  "name": "Springy response",
+  "summary": "Controls answer with a small overshoot, like a spring: up a little too far, then settle. For playful tastes.",
+  "dial": "motion_interface=playful",
+  "applies_to": ["buttons", "toggles", "tiles", "game UI"],
+  "trigger": ["pointer enters", "press", "keyboard focus"],
+  "states": [
+    {"id": "rest", "when": "default", "changes": {"translateY": "0", "rotate": "0"}},
+    {"id": "up", "when": "pointed at or focused", "changes": {"translateY": "-4px", "rotate": "-1deg"}},
+    {"id": "pressed", "when": "pressed", "changes": {"translateY": "1px", "rotate": "0"}}
+  ],
+  "timing": {"duration": "{motion.duration.spring}", "easing": "{motion.easing.spring}"},
+  "reduced_motion": "No movement; colour change only.",
+  "keyboard": "Focus springs the same as pointing.",
+  "touch": "Pressed state springs back on release.",
+  "do": ["Keep the overshoot small", "Use it consistently once chosen"],
+  "dont": ["Spring text-heavy elements", "Stack it with lift on the same element"],
+  "files": {"demo": "demo.html", "css": "pattern.css"}
+}

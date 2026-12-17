@@ -1,0 +1,19 @@
+{
+  "id": "idle-tilt",
+  "name": "Tilts while idle, faces you in use",
+  "summary": "A framed window floats at a slight angle over its ground while nobody uses it. When the pointer or focus reaches it, it turns to face you and lies flat so its text is sharp; when you leave, it floats again.",
+  "dial": "depth_layers=layered",
+  "applies_to": ["a product window on a landing page", "a preview frame on an approval page"],
+  "trigger": ["pointer enters the window", "keyboard focus inside the window", "pointer leaves (back to idle)"],
+  "states": [
+    {"id": "idle", "when": "not in use", "changes": {"transform": "rotateX(6deg) rotateY(-8deg), a slow 2 to 3 degree drift"}},
+    {"id": "facing", "when": "pointer or focus inside", "changes": {"transform": "none (flat, facing the viewer)", "drift": "stopped"}}
+  ],
+  "timing": {"duration": "{motion.duration.move}", "easing": "{motion.easing.out}"},
+  "reduced_motion": "Always flat, no drift.",
+  "keyboard": "Focus inside counts as in use.",
+  "touch": "Flat on the first touch; idle again after 4 s without touch.",
+  "do": ["Tilt only while idle", "Go fully flat in use", "Keep the tilt small (under 10 degrees)"],
+  "dont": ["Tilt anything with text people are reading", "Follow the pointer with the tilt while it's inside"],
+  "files": {"demo": "demo.html", "css": "pattern.css", "js": "pattern.js"}
+}

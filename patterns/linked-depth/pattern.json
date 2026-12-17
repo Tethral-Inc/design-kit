@@ -1,0 +1,69 @@
+{
+  "id": "linked-depth",
+  "name": "Menu and visual linked in depth",
+  "summary": "A menu and the visual it controls act as one object. Point at a menu item and it rises, its visual comes forward from behind and its mark lifts; the other items and visuals settle back. Point at a visual and its menu item answers the same way.",
+  "dial": "depth_interaction=linked",
+  "applies_to": [
+    "a step list and its preview",
+    "a scene list and its frames",
+    "a menu and the pictures it controls",
+    "tabs and their panels"
+  ],
+  "trigger": [
+    "pointer enters a menu item",
+    "pointer enters a visual",
+    "keyboard focus on a menu item"
+  ],
+  "states": [
+    {
+      "id": "rest",
+      "when": "nothing pointed at",
+      "changes": {
+        "visuals": "stacked, the current one in front",
+        "menu": "even"
+      }
+    },
+    {
+      "id": "linked-active",
+      "when": "item or its visual pointed at / focused",
+      "changes": {
+        "item": "rises 3px, real bold weight, full opacity",
+        "visual": "translateZ forward, full opacity, in front",
+        "mark": "lifts 6px off its track"
+      }
+    },
+    {
+      "id": "linked-others",
+      "when": "another pair is active",
+      "changes": {
+        "items": "opacity 0.5",
+        "visuals": "translateZ back, opacity 0.35"
+      }
+    }
+  ],
+  "timing": {
+    "duration": "{motion.duration.move}",
+    "easing": "{motion.easing.out}"
+  },
+  "reduced_motion": "No depth movement: the active visual is shown in front and the others hidden, with an instant switch.",
+  "keyboard": "Menu items are buttons; arrow keys or Tab move between them and focus activates the pair. The visual has an accessible name that matches its item.",
+  "touch": "Tap an item to activate its pair; tap again to open it.",
+  "do": [
+    "Link both ways (item to visual and visual to item)",
+    "Move pictures in depth; move text only up or down",
+    "Keep one pair active at a time"
+  ],
+  "dont": [
+    "Scale text",
+    "Animate the menu while the person reads it",
+    "Link a menu to a visual that isn't its own"
+  ],
+  "files": {
+    "demo": "demo.html",
+    "css": "pattern.css",
+    "js": "pattern.js"
+  },
+  "dependencies": [
+    "steady-bold"
+  ]
+}

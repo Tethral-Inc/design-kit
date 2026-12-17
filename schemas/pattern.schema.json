@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tdk/pattern@1",
+  "title": "Interaction pattern",
+  "type": "object",
+  "required": ["id", "name", "summary", "applies_to", "trigger", "states", "timing", "reduced_motion", "keyboard", "touch", "do", "dont", "files"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "name": {"type": "string"},
+    "summary": {"type": "string"},
+    "dial": {"type": "string"},
+    "applies_to": {"type": "array", "items": {"type": "string"}},
+    "trigger": {"type": "array", "items": {"type": "string"}},
+    "states": {"type": "array", "items": {"type": "object", "required": ["id", "when", "changes"], "properties": {"id": {"type": "string"}, "when": {"type": "string"}, "changes": {"type": "object"}}}},
+    "timing": {"type": "object", "properties": {"duration": {"type": "string"}, "easing": {"type": "string"}}},
+    "reduced_motion": {"type": "string"},
+    "keyboard": {"type": "string"},
+    "touch": {"type": "string"},
+    "do": {"type": "array", "items": {"type": "string"}},
+    "dont": {"type": "array", "items": {"type": "string"}},
+    "files": {"type": "object", "required": ["demo", "css"], "properties": {"demo": {"type": "string"}, "css": {"type": "string"}, "js": {"type": "string"}}},
+    "dependencies": {"type": "array", "items": {"type": "string"}}
+  }
+}

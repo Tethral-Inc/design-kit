@@ -1,0 +1,20 @@
+{
+  "id": "lift",
+  "name": "Lift that only moves",
+  "summary": "A control or card rises a few pixels and its shadow grows when you point at it. It moves; it never scales, so text stays sharp.",
+  "dial": "motion_interface=lift",
+  "applies_to": ["buttons", "cards", "tiles"],
+  "trigger": ["pointer enters", "keyboard focus"],
+  "states": [
+    {"id": "rest", "when": "default", "changes": {"translateY": "0", "shadow": "{shadow.rest}"}},
+    {"id": "lifted", "when": "pointed at or focused", "changes": {"translateY": "-3px (2 to 4 px)", "shadow": "{shadow.lifted}"}},
+    {"id": "pressed", "when": "pressed", "changes": {"translateY": "-1px", "shadow": "{shadow.rest}"}}
+  ],
+  "timing": {"duration": "{motion.duration.fade}", "easing": "{motion.easing.out}"},
+  "reduced_motion": "No movement; the shadow change alone shows the state.",
+  "keyboard": "Focus lifts the same way as pointing (:focus-visible).",
+  "touch": "Pressed state only.",
+  "do": ["Move 2 to 4 px", "Grow the shadow with the lift", "Animate transform and box-shadow only"],
+  "dont": ["scale()", "Lift more than 4 px", "Move the text inside separately"],
+  "files": {"demo": "demo.html", "css": "pattern.css"}
+}

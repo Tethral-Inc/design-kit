@@ -1,0 +1,23 @@
+{
+  "about": "Tools and agent skills that make each design type. Nothing here is copied into the kit: entries point upstream. 'verified' is the date the link, licence and description were last checked against the upstream repository; recheck before relying on it.",
+  "version": 1,
+  "tools": [
+    {"id":"frontend-design","name":"frontend-design (Anthropic)","kind":"skill","upstream":"https://github.com/anthropics/skills/tree/main/skills/frontend-design","license":"Apache-2.0","verified":"2026-12-17","makes":["web","mobile","data"]},
+    {"id":"impeccable","name":"Impeccable","kind":"skill","upstream":"https://github.com/pbakaus/impeccable","license":"Apache-2.0","verified":"2026-12-17","makes":["web"]},
+    {"id":"hallmark","name":"Hallmark","kind":"skill","upstream":"https://github.com/Nutlope/hallmark","license":"MIT","verified":"2026-12-17","makes":["web"],"note":"Can take screenshots of a URL or app you point it at: opt in only."},
+    {"id":"taste-skill","name":"Taste Skill","kind":"skill","upstream":"https://github.com/Leonxlnx/taste-skill","license":"MIT","verified":"2026-12-17","makes":["web"]},
+    {"id":"open-design","name":"Open Design","kind":"app","upstream":"https://github.com/nexu-io/open-design","license":"Apache-2.0","verified":"2026-12-17","makes":["web"],"note":"A local design workspace app with its own agents, rather than a single skill."},
+    {"id":"designpowers","name":"Designpowers","kind":"skill","upstream":"https://github.com/owl-listener/designpowers","license":"MIT","verified":"2026-12-17","makes":["web"],"note":"Runs a multi-agent design process with you rather than building one page."},
+    {"id":"gsap-skills","name":"GSAP skills","kind":"skill","upstream":"https://github.com/greensock/gsap-skills","license":"MIT","verified":"2026-12-17","makes":["web","motion"]},
+    {"id":"threejs","name":"three.js","kind":"framework","upstream":"https://github.com/mrdoob/three.js","license":"MIT","verified":"2026-12-17","makes":["3d","web"]},
+    {"id":"threejs-skills","name":"three.js skills","kind":"skill","upstream":"https://github.com/cloudai-x/threejs-skills","license":"MIT","verified":"2026-12-17","makes":["3d"]},
+    {"id":"blender-mcp","name":"Blender MCP","kind":"mcp","upstream":"https://github.com/ahujasid/blender-mcp","license":"GPL-3.0","verified":"2026-12-17","makes":["3d"],"note":"Runs code inside Blender: opt in only. Community project, not affiliated with Blender."},
+    {"id":"hyperframes","name":"HyperFrames","kind":"framework","upstream":"https://github.com/heygen-com/hyperframes","license":"Apache-2.0","verified":"2026-12-17","makes":["motion","social"],"note":"HTML rendered to video, by HeyGen. Runs locally; its cloud and voice features are separate."},
+    {"id":"remotion","name":"Remotion","kind":"framework","upstream":"https://github.com/remotion-dev/remotion","license":"Remotion licence: free for individuals and small companies; larger companies need a company licence","verified":"2026-12-17","makes":["motion"]},
+    {"id":"ffmpeg","name":"FFmpeg","kind":"app","upstream":"https://ffmpeg.org","license":"LGPL-2.1 or GPL, depending on the build","verified":"2026-12-17","makes":["motion"]},
+    {"id":"real-esrgan","name":"Real-ESRGAN","kind":"model","upstream":"https://github.com/xinntao/Real-ESRGAN","license":"BSD-3-Clause","verified":"2026-12-17","makes":["social","motion"]},
+    {"id":"comfyui-mcp","name":"ComfyUI MCP","kind":"mcp","upstream":"https://github.com/Comfy-Org/comfy-mcp","license":"AGPL-3.0-or-later, or a separate licence (dual-licensed)","verified":"2026-12-17","makes":["brand","social"],"note":"For a local ComfyUI; runs a local server."},
+    {"id":"figma-mcp","name":"Figma MCP server","kind":"mcp","upstream":"https://github.com/figma/mcp-server-guide","license":"Figma Developer Terms (the server is part of Figma)","verified":"2026-12-17","makes":["web","brand"],"note":"Needs a Figma account; tool calls are limited by plan and seat."},
+    {"id":"design-md","name":"DESIGN.md (Google Labs)","kind":"format","upstream":"https://github.com/google-labs-code/design.md","license":"Apache-2.0","verified":"2026-12-17","makes":["brand","web"],"note":"Every taste pack includes a DESIGN.md in this format (alpha)."}
+  ]
+}

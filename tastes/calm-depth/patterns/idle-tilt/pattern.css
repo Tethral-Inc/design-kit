@@ -1,0 +1,6 @@
+/* idle-tilt: .tdk-tilt-stage (perspective) > .tdk-tilt (the window). pattern.js toggles .is-facing. */
+.tdk-tilt-stage{perspective:1600px}
+.tdk-tilt{transform-style:preserve-3d;transform:rotateX(6deg) rotateY(-8deg);transition:transform var(--tdk-dur-move,420ms) var(--tdk-ease-out,ease-out);animation:tdk-drift 9s ease-in-out infinite alternate}
+.tdk-tilt.is-facing{transform:none;animation:none}
+@keyframes tdk-drift{from{transform:rotateX(6deg) rotateY(-8deg)}to{transform:rotateX(4deg) rotateY(-5deg)}}
+@media (prefers-reduced-motion:reduce){.tdk-tilt,.tdk-tilt.is-facing{transform:none;animation:none;transition:none}}

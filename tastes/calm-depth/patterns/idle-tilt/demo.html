@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pattern: tilts while idle, faces you in use</title><link rel="stylesheet" href="../_demo-base.css"><link rel="stylesheet" href="pattern.css">
+<style>.ground{padding:48px 24px;border-radius:18px;background:#1a1511}
+.tdk-tilt{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 30px 80px #000a;max-width:560px;margin:0 auto}
+.chrome{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}.chrome i{width:10px;height:10px;border-radius:50%;background:#4a4239}
+.body{padding:18px}.body p{color:var(--t2);margin:6px 0 14px}button{font:inherit;padding:8px 14px;border-radius:8px;border:0;background:var(--accent);font-weight:600}</style></head><body><div class="wrap">
+<h1>Tilts while idle, faces you in use</h1><p class="how">The window floats at an angle. Point at it (or Tab into it): it turns flat to face you. Move away: it floats again.</p>
+<div class="ground tdk-tilt-stage"><div class="tdk-tilt" id="win"><div class="chrome"><i></i><i></i><i></i></div>
+<div class="body"><b>Invite a teammate</b><p>4 steps found, 6:10. Ready to export.</p><button>Export</button></div></div></div></div>
+<script type="module">import { idleTilt } from './pattern.js'; idleTilt(document.getElementById('win'));</script></body></html>
